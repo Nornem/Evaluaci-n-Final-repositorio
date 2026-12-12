@@ -1,0 +1,188 @@
+/* PETROPERÚ Conecta - Regla 60-30-10
+   60% Blanco Nube | 30% Azul Petróleo | 10% Naranja Energía */
+:root {
+  --blanco-nube: #F4F6F9;   /* 60% dominante: fondo */
+  --blanco: #FFFFFF;        /* 60% dominante: tarjetas */
+  --azul-petroleo: #0B3C5D; /* 30% secundario */
+  --naranja-energia: #F7941D; /* 10% acento */
+  --gris-texto: #4A5866;
+  --gris-borde: #D5DCE4;
+  --gris-suave: #EEF2F6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  background: #DDE3EA;
+  color: var(--azul-petroleo);
+  display: flex;
+  justify-content: center;
+}
+
+.pantalla {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background: var(--blanco-nube);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cabecera (30%) */
+.cabecera {
+  background: var(--azul-petroleo);
+  color: var(--blanco);
+  padding: 24px 20px;
+}
+.cabecera small { font-size: 13px; color: #D6E2EC; }
+.cabecera h1 { margin: 4px 0 0; font-size: 24px; }
+
+/* Contenido */
+main {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tarjeta h2 { margin: 0; font-size: 18px; }
+.tarjeta p { margin: 0; }
+.tarjeta--destacada { border: 2px solid var(--azul-petroleo); }
+.tarjeta--centro { align-items: center; text-align: center; }
+
+.titulo-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.nota { font-size: 13px; color: var(--gris-texto); }
+
+/* Etiqueta IA (10%) */
+.etiqueta-ia {
+  align-self: flex-start;
+  background: var(--naranja-energia);
+  color: var(--azul-petroleo);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.tarjeta--centro .etiqueta-ia { align-self: center; }
+
+/* Chat */
+.burbuja-usuario {
+  align-self: flex-end;
+  background: var(--azul-petroleo);
+  color: var(--blanco);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.burbuja-ia {
+  background: var(--gris-suave);
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+/* Botones */
+.fila-botones { display: flex; gap: 8px; }
+.fila-botones .btn { flex: 1; }
+
+.btn {
+  min-height: 48px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.btn-primario { /* acento 10% */
+  border: 0;
+  background: var(--naranja-energia);
+  color: var(--azul-petroleo); /* contraste 5:1 */
+}
+.btn-secundario {
+  border: 2px solid var(--azul-petroleo);
+  background: var(--blanco);
+  color: var(--azul-petroleo);
+}
+.btn:focus-visible { outline: 3px solid var(--azul-petroleo); outline-offset: 2px; }
+
+.btn-voz {
+  width: 88px;
+  height: 88px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--naranja-energia);
+  color: var(--azul-petroleo);
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+}
+.btn-voz.escuchando { outline: 6px solid rgba(247, 148, 29, 0.35); }
+
+/* Listas */
+.lista { list-style: none; margin: 0; padding: 0; }
+.lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #E3E8EE;
+}
+.lista li:last-child { border-bottom: 0; }
+.lista small { display: block; font-size: 13px; color: var(--gris-texto); }
+
+.estado { font-weight: 700; font-size: 14px; }
+.estado--urgente {
+  background: var(--naranja-energia);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.mensaje {
+  font-size: 14px;
+  background: var(--gris-suave);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.oculto { display: none; }
+
+/* Barra inferior (30%) */
+.barra-inferior {
+  position: sticky;
+  bottom: 0;
+  background: var(--azul-petroleo);
+  height: 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.barra-inferior a {
+  color: var(--blanco);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.barra-inferior a.activo {
+  color: var(--naranja-energia);
+  font-weight: 700;
+  border-top: 3px solid var(--naranja-energia);
+}
+
+/* Selector de segmento (index) */
+.selector { gap: 12px; }
+.selector a { text-decoration: none; }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empresa | PETROPERÚ Conecta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="pantalla">
+    <header class="cabecera">
+      <small>Empresas</small>
+      <h1>Transportes [Nombre] SAC</h1>
+    </header>
+
+    <main>
+      <!-- Predicción de IA: solo un borrador -->
+      <section class="tarjeta" id="prediccion">
+        <span class="etiqueta-ia">IA</span>
+        <h2>Tu stock alcanza para 5 días</h2>
+        <p>Borrador sugerido: <input id="volumen" type="number" value="3000" min="0" aria-label="Galones" style="width:80px"> galones</p>
+        <p class="nota">Basado en tu consumo de los últimos 3 meses. Nada se envía sin tu confirmación.</p>
+        <div class="fila-botones">
+          <button class="btn btn-primario" id="btn-revisar">Revisar</button>
+          <button class="btn btn-secundario" id="btn-descartar">Descartar</button>
+        </div>
+      </section>
+      <p id="msg-prediccion" class="mensaje oculto" role="status"></p>
+
+      <!-- Estado de pedidos -->
+      <section class="tarjeta">
+        <h2>Mis pedidos</h2>
+        <ul class="lista">
+          <li><span><b>N.° 12339</b><small>Falta un documento</small></span><span class="estado estado--urgente">! Requiere acción</span></li>
+          <li><span><b>N.° 12345</b><small>Llega hoy 3:00 p. m.</small></span><span class="estado">→ En camino</span></li>
+          <li><span><b>N.° 12330</b><small>Completado</small></span><span class="estado">✓ Entregado</span></li>
+        </ul>
+      </section>
+
+      <button class="btn btn-primario" id="btn-nueva">Nueva solicitud</button>
+      <p id="msg-nueva" class="mensaje oculto" role="status"></p>
+    </main>
+
+    <nav class="barra-inferior" aria-label="Navegación principal">
+      <a href="#" class="activo">Inicio</a>
+      <a href="#">Cotizar</a>
+      <a href="#">Pedidos</a>
+      <a href="#">Cuenta</a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

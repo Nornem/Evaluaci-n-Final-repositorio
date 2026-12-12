@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transportista | PETROPERÚ Conecta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="pantalla">
+    <header class="cabecera">
+      <small>Mi ruta de hoy</small>
+      <h1>Lima → Ica</h1>
+    </header>
+
+    <main>
+      <!-- Interfaz de voz -->
+      <section class="tarjeta tarjeta--centro">
+        <span class="etiqueta-ia">IA</span>
+        <button class="btn-voz" id="btn-voz" aria-label="Hablar con el asistente">Hablar</button>
+        <p id="texto-voz">Toca y pregunta, por ejemplo: «¿Dónde cargo más barato en los próximos 100 km?»</p>
+      </section>
+
+      <!-- Sugerencia de la IA: el usuario decide -->
+      <section class="tarjeta tarjeta--destacada" id="sugerencia">
+        <h2>Sugerencia: estación del km 85</h2>
+        <p class="nota">Menor precio y con stock en tu ruta.</p>
+        <div class="fila-botones">
+          <button class="btn btn-primario" id="btn-si">Sí, agregar</button>
+          <button class="btn btn-secundario" id="btn-no">No</button>
+        </div>
+      </section>
+      <p id="msg-sugerencia" class="mensaje oculto" role="status"></p>
+
+      <!-- Estaciones en orden de km -->
+      <section class="tarjeta">
+        <h2>Estaciones en tu ruta</h2>
+        <ul class="lista">
+          <li><span><b>km 42 · Estación A</b><small>Con stock</small></span><b>S/ [precio]</b></li>
+          <li><span><b>km 85 · Estación B</b><small>Con stock</small></span><b>S/ [precio]</b></li>
+          <li><span><b>km 140 · Estación C</b><small>Stock bajo</small></span><b>S/ [precio]</b></li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="barra-inferior" aria-label="Navegación principal">
+      <a href="#" class="activo">Ruta</a>
+      <a href="#">Mapa</a>
+      <a href="#">Alertas</a>
+      <a href="#">Favoritas</a>
+    </nav>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
